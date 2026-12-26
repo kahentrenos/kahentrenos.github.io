@@ -54,6 +54,16 @@ window.addEventListener('resize', markSection);
 window.addEventListener('pageshow', markSection);
 markSection();
 
+if ('IntersectionObserver' in window) {
+  const entrance = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      entry.target.classList.toggle('in-view', entry.isIntersecting);
+    }
+  }, { rootMargin: '0px 0px -80px 0px' });
+
+  document.querySelectorAll('#aboutUs, #portfolio').forEach(section => entrance.observe(section));
+}
+
 // Sem JavaScript, a lista inteira e os links diretos das imagens permanecem disponíveis.
 const bar = document.querySelector('.gallery-bar');
 const filters = bar.querySelectorAll('[data-filter]');
