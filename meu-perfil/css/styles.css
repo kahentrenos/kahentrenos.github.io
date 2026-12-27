@@ -489,8 +489,8 @@ html:has(.viewer[open]) { overflow: hidden; }
 .invitation h2 { line-height: .95; }
 .invitation .button { margin-top: 2.5rem; }
 .contact-copy { padding-top: 1rem; }
-.email { margin-block: 1.3em; font-size: clamp(1.32rem, 2.15vw, 2rem); letter-spacing: -.035em; }
-.email .icon { width: 1em; height: 1em; }
+.contact-options { display: flex; flex-direction: column; align-items: flex-start; gap: .5em; margin-block: 1.3em; font-size: clamp(1.32rem, 2.15vw, 2rem); letter-spacing: -.035em; }
+.contact-options .icon { width: 1em; height: 1em; }
 footer { background: var(--ink); color: var(--paper); }
 .footer-row, .brand, footer nav, footer nav a { display: flex; align-items: center; }
 .footer-row { padding-block: 36px; justify-content: space-between; }
@@ -618,7 +618,7 @@ footer nav .icon { width: 1.1em; }
   #contactUs .chapter { display: flex; flex-direction: column; align-items: start; }
   .invitation { display: contents; }
   .invitation .button { order: 2; margin-top: 28px; }
-  .email { margin: .95em 0 1.25em; }
+  .contact-options { font-size: min(1.32rem, 5.5vw); margin: .95em 0 1.25em; }
   .contact-copy .lead { font-size: 1.55rem; }
   .footer-row { gap: 22px 10px; padding-block: 26px; }
   footer nav { width: 100%; order: 1; justify-content: space-between; gap: 8px; }
