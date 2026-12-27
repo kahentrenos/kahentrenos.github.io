@@ -7,13 +7,22 @@
   <meta name="description" content="Página pessoal de Karina Moraes. Comunicação, jornalismo, assessoria de imprensa e marketing. Conheça minha trajetória, meu portfólio e meu currículo.">
   <meta name="theme-color" content="#f8f5ec">
   <link rel="icon" href="images/asterisco.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css?v=6">
-  <script src="js/site.js?v=3" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=8">
+  <script src="js/site.js?v=5" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#home">Pular para o conteúdo</a>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
+      <!-- Realce de bordas apenas na exibição das fotos de baixa resolução. -->
+      <filter id="photo-detail" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="1.35" edgeMode="duplicate" result="soft"/>
+        <feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k2="1.55" k3="-0.55"/>
+      </filter>
+      <filter id="print-detail" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="0.95" edgeMode="duplicate" result="soft"/>
+        <feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k2="1.7" k3="-0.7"/>
+      </filter>
       <symbol id="star" viewBox="0 0 40 40">
         <path d="M20 0v40M0 20h40M5.86 5.86l28.28 28.28m0-28.28L5.86 34.14" stroke="currentColor" stroke-width="6.6"/>
       </symbol>
@@ -296,7 +305,7 @@
         </li>
         <li data-category="materias">
           <a href="images/portfolio/materia-caderno-gourmet.jpg">
-            <span class="frame"><img src="images/portfolio/materia-caderno-gourmet.jpg" alt="Páginas do jornal com a matéria Um jantar show e que dá samba" width="720" height="550" loading="lazy"></span>
+            <span class="frame"><img class="print-detail" src="images/portfolio/materia-caderno-gourmet.jpg" alt="Páginas do jornal com a matéria Um jantar show e que dá samba" width="720" height="550" loading="lazy"></span>
             <span class="caption">Caderno Gourmet<svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
         </li>
@@ -308,7 +317,7 @@
         </li>
         <li data-category="entrevistas">
           <a href="images/portfolio/entrevista-convidado.jpg">
-            <span class="frame"><img src="images/portfolio/entrevista-convidado.jpg" alt="Karina ao lado do entrevistado" width="720" height="550" loading="lazy"></span>
+            <span class="frame"><img class="photo-detail" src="images/portfolio/entrevista-convidado.jpg" alt="Karina ao lado do entrevistado" width="720" height="550" loading="lazy"></span>
             <span class="caption">Entrevista<svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
         </li>
@@ -326,7 +335,7 @@
         </li>
         <li data-category="entrevistas">
           <a href="images/portfolio/entrevista-pauta-sp.jpg">
-            <span class="frame"><img src="images/portfolio/entrevista-pauta-sp.jpg" alt="Karina entre duas convidadas" width="720" height="550" loading="lazy"></span>
+            <span class="frame"><img class="photo-detail" src="images/portfolio/entrevista-pauta-sp.jpg" alt="Karina entre duas convidadas" width="720" height="550" loading="lazy"></span>
             <span class="caption">Pauta SP<svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
         </li>
@@ -338,7 +347,7 @@
         </li>
         <li data-category="entrevistas">
           <a href="images/portfolio/entrevista-cobertura-show.jpg">
-            <span class="frame"><img src="images/portfolio/entrevista-cobertura-show.jpg" alt="Registro de uma foto com o artista" width="720" height="550" loading="lazy"></span>
+            <span class="frame"><img class="photo-detail" src="images/portfolio/entrevista-cobertura-show.jpg" alt="Registro de uma foto com o artista" width="720" height="550" loading="lazy"></span>
             <span class="caption">Cobertura de Show<svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
         </li>
@@ -362,19 +371,19 @@
         </li>
         <li data-category="entrevistas">
           <a href="images/portfolio/entrevista-mediadora-bancada.jpg">
-            <span class="frame"><img src="images/portfolio/entrevista-mediadora-bancada.jpg" alt="Karina mediando uma conversa em uma bancada" width="720" height="550" loading="lazy"></span>
+            <span class="frame"><img class="photo-detail" src="images/portfolio/entrevista-mediadora-bancada.jpg" alt="Karina mediando uma conversa em uma bancada" width="720" height="550" loading="lazy"></span>
             <span class="caption">Mediadora de bancada<svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
         </li>
         <li data-category="entrevistas">
           <a href="images/portfolio/entrevista-microfone-painel.jpg">
-            <span class="frame"><img src="images/portfolio/entrevista-microfone-painel.jpg" alt="Karina com o microfone em frente a um painel azul" width="720" height="550" loading="lazy"></span>
+            <span class="frame"><img class="photo-detail" src="images/portfolio/entrevista-microfone-painel.jpg" alt="Karina com o microfone em frente a um painel azul" width="720" height="550" loading="lazy"></span>
             <span class="caption">Entrevista<svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
         </li>
         <li data-category="entrevistas">
           <a href="images/portfolio/entrevista-chef-cozinha.jpg">
-            <span class="frame"><img src="images/portfolio/entrevista-chef-cozinha.jpg" alt="Karina e um chef de cozinha" width="720" height="550" loading="lazy"></span>
+            <span class="frame"><img class="photo-detail" src="images/portfolio/entrevista-chef-cozinha.jpg" alt="Karina e um chef de cozinha" width="720" height="550" loading="lazy"></span>
             <span class="caption">Entrevista<svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
         </li>
@@ -404,13 +413,13 @@
         </li>
         <li data-category="eventos">
           <a href="images/portfolio/evento-coluna-social-1.jpg">
-            <span class="frame"><img src="images/portfolio/evento-coluna-social-1.jpg" alt="Karina durante um evento social" width="720" height="550" loading="lazy"></span>
+            <span class="frame"><img class="photo-detail" src="images/portfolio/evento-coluna-social-1.jpg" alt="Karina durante um evento social" width="720" height="550" loading="lazy"></span>
             <span class="caption">Coluna Social<svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
         </li>
         <li data-category="eventos">
           <a href="images/portfolio/evento-coluna-social-2.jpg">
-            <span class="frame"><img src="images/portfolio/evento-coluna-social-2.jpg" alt="Karina ao lado do painel de uma revista" width="720" height="550" loading="lazy"></span>
+            <span class="frame"><img class="photo-detail" src="images/portfolio/evento-coluna-social-2.jpg" alt="Karina ao lado do painel de uma revista" width="720" height="550" loading="lazy"></span>
             <span class="caption">Coluna Social<svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
         </li>
@@ -434,13 +443,13 @@
         </li>
         <li data-category="materias">
           <a href="images/portfolio/materia-gourmet-uruguai.jpg">
-            <span class="frame"><img src="images/portfolio/materia-gourmet-uruguai.jpg" alt="Reportagem Sabores de um parador na praia" width="720" height="550" loading="lazy"></span>
+            <span class="frame"><img class="print-detail" src="images/portfolio/materia-gourmet-uruguai.jpg" alt="Reportagem Sabores de um parador na praia" width="720" height="550" loading="lazy"></span>
             <span class="caption">Gourmet no Uruguai<svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
         </li>
         <li data-category="materias">
           <a href="images/portfolio/materia-coluna-social-jornal-nh.jpg">
-            <span class="frame"><img src="images/portfolio/materia-coluna-social-jornal-nh.jpg" alt="Página da coluna de Karina Moraes no Jornal NH" width="720" height="550" loading="lazy"></span>
+            <span class="frame"><img class="print-detail" src="images/portfolio/materia-coluna-social-jornal-nh.jpg" alt="Página da coluna de Karina Moraes no Jornal NH" width="720" height="550" loading="lazy"></span>
             <span class="caption">Coluna Social<svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
         </li>
@@ -448,6 +457,18 @@
           <a href="images/portfolio/materia-nota-workshop-jornal-nh.jpg">
             <span class="frame"><img src="images/portfolio/materia-nota-workshop-jornal-nh.jpg" alt="Recorte sobre o workshop Comunicar, Inspirar e Liderar" width="720" height="550" loading="lazy"></span>
             <span class="caption">Nota Coluna Jornal NH<svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+        </li>
+        <li data-category="materias">
+          <a href="images/portfolio/BodasDeAnaClara.png">
+            <span class="frame"><img src="images/portfolio/BodasDeAnaClara.png" alt="Recorte de jornal — Bodas de Ana Clara" width="1267" height="1241" loading="lazy"></span>
+            <span class="caption">Bodas de Ana Clara<svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+        </li>
+        <li data-category="materias">
+          <a href="images/portfolio/CadernoGastronômicodeKarinaMoraes.png">
+            <span class="frame"><img src="images/portfolio/CadernoGastronômicodeKarinaMoraes.png" alt="Recorte de jornal — Caderno Gastronômico de Karina Moraes" width="1537" height="1023" loading="lazy"></span>
+            <span class="caption">Caderno Gastronômico de Karina Moraes<svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
         </li>
         <li data-category="eventos">
@@ -469,10 +490,11 @@
     <dialog class="viewer" aria-label="Fotos do portfólio">
       <div class="viewer-tools">
         <span class="position"></span>
+        <button type="button" class="zoom" aria-pressed="false">Zoom 3×</button>
         <button type="button" class="round close" aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
       </div>
       <figure>
-        <img alt="">
+        <div class="photo-area"><img alt=""></div>
         <figcaption aria-live="polite"></figcaption>
       </figure>
       <button type="button" class="round prev" aria-label="Foto anterior"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>

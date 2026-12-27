@@ -404,6 +404,10 @@ h2 em, .video-heading em { font-weight: 410; }
 .gallery { padding: 0; list-style: none; margin: 36px 0 0; row-gap: clamp(30px, 3vw, 50px); }
 .gallery a, .frame { display: block; }
 .frame { overflow: hidden; background: #e8e4d9; }
+.gallery [data-category="materias"] img { width: 100%; aspect-ratio: 720 / 550; object-fit: contain; }
+.gallery [data-category="materias"] a:hover img { transform: none; }
+.photo-detail { filter: url("#photo-detail"); }
+.print-detail { filter: url("#print-detail"); }
 .frame img, .screens img { transition: transform .65s cubic-bezier(.17,.67,.26,1); }
 .gallery a:hover img, .screens a:hover img { transform: scale(1.055); }
 .caption {
@@ -434,10 +438,17 @@ html:has(.viewer[open]) { overflow: hidden; }
 }
 .viewer[open] { display: grid; place-items: center; }
 .viewer::backdrop { background: var(--ink); }
-.viewer figure { text-align: center; max-width: 74vw; }
-.viewer figure img { max-height: 71dvh; width: auto; margin: auto; touch-action: pinch-zoom; }
+.viewer figure { text-align: center; width: 74vw; }
+.photo-area, .viewer figure img { max-height: min(71dvh, 100dvh - 210px); }
+.viewer figure img { width: auto; margin: auto; touch-action: pinch-zoom; }
+.photo-area { overflow: auto; overscroll-behavior: contain; }
+.photo-area img { cursor: zoom-in; }
+.viewer .photo-area.zoomed img { max-width: none; max-height: none; touch-action: auto; cursor: grab; user-select: none; }
+.photo-area.zoomed img:active { cursor: grabbing; }
+.zoom { border: 1px solid; border-radius: 24px; padding: 10px 16px; }
+.zoom[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
 .viewer figcaption { margin-top: .9em; font: 430 clamp(1.6rem, 2.2vw, 2.5rem)/1.1 var(--serif); }
-.viewer-tools { position: absolute; inset: 24px 4vw auto; display: flex; align-items: center; justify-content: space-between; }
+.viewer-tools { position: absolute; z-index: 1; inset: 24px 4vw auto; display: flex; align-items: center; justify-content: space-between; }
 .round {
   display: grid;
   place-items: center;
@@ -585,8 +596,8 @@ footer nav .icon { width: 1.1em; }
   .gallery { margin-top: 20px; gap: 24px 14px; }
   .caption { font-size: clamp(1.17rem, 4vw, 1.5rem); gap: 4px; }
   .more { margin-top: 2.5rem; }
-  .viewer figure { max-width: 94vw; }
-  .viewer figure img { max-height: 59dvh; }
+  .viewer figure { width: 94vw; }
+  .photo-area, .viewer figure img { max-height: min(59dvh, 100dvh - 230px); }
   .viewer figcaption { font-size: 1.45rem; }
   .viewer-tools { inset: 16px 5vw auto; }
   .prev, .next { top: auto; bottom: max(20px, env(safe-area-inset-bottom)); }
@@ -619,9 +630,10 @@ footer nav .icon { width: 1.1em; }
   .site-header { position: relative; }
   html { scroll-padding-top: 0; }
   .viewer figure { max-width: 60vw; }
-  .viewer figure img { max-height: 78dvh; }
+  .photo-area, .viewer figure img { max-height: 78dvh; }
   .viewer figcaption { font-size: 1.15rem; margin-top: .6em; }
   .viewer-tools { inset: 10px 3vw auto; }
+  .zoom { position: absolute; left: 0; top: 100%; padding: 8px; }
   .prev, .next { top: calc(50% - 24px); }
   .prev { left: 3vw; }
   .next { right: 3vw; }

@@ -107,14 +107,61 @@ const viewer = document.querySelector('.viewer');
 const displayImage = viewer.querySelector('img');
 const caption = viewer.querySelector('figcaption');
 const position = viewer.querySelector('.position');
+const photoArea = viewer.querySelector('.photo-area');
+const zoomButton = viewer.querySelector('.zoom');
 let currentPhoto = 0;
 
+function resetZoom() {
+  photoArea.classList.remove('zoomed');
+  displayImage.style.removeProperty('width');
+  photoArea.scrollTo(0, 0);
+  zoomButton.setAttribute('aria-pressed', 'false');
+}
+
+function toggleZoom(event) {
+  if (photoArea.classList.contains('zoomed')) return resetZoom();
+  if (!displayImage.naturalWidth) return;
+  const { width, height } = displayImage.getBoundingClientRect();
+  const x = event.target === displayImage ? event.offsetX : width / 2;
+  const y = event.target === displayImage ? event.offsetY : height / 2;
+  displayImage.style.width = width * 3 + 'px';
+  photoArea.classList.add('zoomed');
+  photoArea.scrollTo(x * 3 - photoArea.clientWidth / 2, y * 3 - photoArea.clientHeight / 2);
+  zoomButton.setAttribute('aria-pressed', 'true');
+}
+
+zoomButton.addEventListener('click', toggleZoom);
+// No celular, a rolagem nativa permite explorar a imagem ampliada.
+let drag;
+displayImage.draggable = false;
+displayImage.addEventListener('pointerdown', event => {
+  drag = null;
+  if (event.pointerType !== 'mouse' || event.button !== 0 || !photoArea.classList.contains('zoomed')) return;
+  displayImage.setPointerCapture(event.pointerId);
+  drag = { x: event.clientX, y: event.clientY, left: photoArea.scrollLeft, top: photoArea.scrollTop };
+});
+displayImage.addEventListener('pointermove', event => {
+  if (!drag || !displayImage.hasPointerCapture(event.pointerId)) return;
+  const dx = event.clientX - drag.x;
+  const dy = event.clientY - drag.y;
+  if (!drag.moved && Math.hypot(dx, dy) < 4) return;
+  drag.moved = true;
+  photoArea.scrollTo(drag.left - dx, drag.top - dy);
+});
+displayImage.addEventListener('click', event => {
+  if (!drag?.moved) toggleZoom(event);
+  drag = null;
+});
+window.addEventListener('resize', resetZoom);
+
 function showPhoto(index) {
+  resetZoom();
   currentPhoto = (index + selection.length) % selection.length;
   const photo = selection[currentPhoto];
   const image = photo.querySelector('img');
   displayImage.src = image.src;
   displayImage.alt = image.alt;
+  displayImage.className = image.className;
   caption.textContent = photo.querySelector('.caption').textContent;
   position.textContent = `${currentPhoto + 1} / ${selection.length}`;
 }
@@ -140,7 +187,7 @@ viewer.addEventListener('keydown', event => {
 
 let touchStart;
 viewer.addEventListener('touchstart', event => {
-  touchStart = event.touches.length === 1 ? event.touches[0] : null;
+  touchStart = !photoArea.classList.contains('zoomed') && event.touches.length === 1 ? event.touches[0] : null;
 }, { passive: true });
 // Evita que o navegador interprete o deslize horizontal como uma rolagem inercial.
 viewer.addEventListener('touchmove', event => {
