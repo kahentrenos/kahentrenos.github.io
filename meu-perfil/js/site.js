@@ -75,6 +75,13 @@ const batch = 6;
 let selection = photos;
 let limit = batch;
 
+// A largura proporcional mantém os recortes da mesma linha com alturas iguais.
+for (const photo of photos) {
+  if (photo.dataset.category !== 'materias') continue;
+  const image = photo.querySelector('img');
+  photo.style.setProperty('--ratio', image.getAttribute('width') / image.getAttribute('height'));
+}
+
 function renderGallery() {
   const visible = selection.slice(0, limit);
   for (const photo of photos) photo.hidden = !visible.includes(photo);
@@ -90,7 +97,8 @@ for (const filter of filters) {
     for (const button of filters) button.setAttribute('aria-pressed', String(button === filter));
     const category = filter.dataset.filter;
     selection = photos.filter(photo => category === 'all' || photo.dataset.category === category);
-    limit = batch;
+    gallery.classList.toggle('articles', category === 'materias');
+    limit = category === 'materias' ? selection.length : batch;
     renderGallery();
   });
 }

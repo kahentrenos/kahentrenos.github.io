@@ -404,8 +404,20 @@ h2 em, .video-heading em { font-weight: 410; }
 .gallery { padding: 0; list-style: none; margin: 36px 0 0; row-gap: clamp(30px, 3vw, 50px); }
 .gallery a, .frame { display: block; }
 .frame { overflow: hidden; background: #e8e4d9; }
+.gallery [data-category="materias"] .frame { background: white; }
 .gallery [data-category="materias"] img { width: 100%; aspect-ratio: 720 / 550; object-fit: contain; }
 .gallery [data-category="materias"] a:hover img { transform: none; }
+.gallery.articles { display: flex; flex-wrap: wrap; }
+.gallery.articles li { flex: var(--ratio, 1) 1 0; min-width: 20%; }
+.gallery.articles li:nth-last-child(-n+3 of [data-category="materias"]) { min-width: 24%; }
+.gallery.articles img { aspect-ratio: auto; height: auto; }
+@media (max-width: 940px) {
+  .gallery.articles li { min-width: 40%; }
+}
+@media (max-width: 700px) {
+  .gallery.articles { flex-direction: column; }
+  .gallery.articles li { flex: none; }
+}
 .photo-detail { filter: url("#photo-detail"); }
 .print-detail { filter: url("#print-detail"); }
 .frame img, .screens img { transition: transform .65s cubic-bezier(.17,.67,.26,1); }
