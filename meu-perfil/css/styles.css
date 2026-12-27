@@ -363,7 +363,7 @@ h2 em, .video-heading em { font-weight: 410; }
 }
 .columns h3::before { content: ""; width: .57em; height: .57em; background: url("../images/asterisco.svg") center / contain no-repeat; margin-top: -.15em; }
 .videos {
-  background: linear-gradient(rgb(32 31 27 / 93%), rgb(32 31 27 / 93%)), url("../images/bg2.png");
+  background: linear-gradient(rgb(32 31 27 / 93%), rgb(32 31 27 / 93%)), url("../images/fundo-videos.png");
   color: var(--paper);
 }
 .videos .chapter { padding-block: clamp(60px, 6vw, 100px); }
@@ -455,7 +455,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 
 /* Contato */
 #contactUs {
-  background: linear-gradient(rgb(234 229 214 / 91%),rgb(234 229 214 / 91%)), url("../images/bg.jpg") center center;
+  background: linear-gradient(rgb(234 229 214 / 91%),rgb(234 229 214 / 91%)), url("../images/fundo-contato.jpg") center center;
 }
 #contactUs .chapter {
   display: grid;
